@@ -133,6 +133,15 @@ const execLabel = !fresh.agent.at
 
         <main class="content">
           <slot />
+          <div style="margin-top: 20px; --em-accent: #fcd535; --em-accent-soft: rgba(252, 213, 53, 0.12);">
+            <em-stations current="macropilot" lang="zh" mode="bar" theme="dark">
+              <nav aria-label="专业站导航" style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#b4bdcb">
+                <a href="https://soulcreator.cn/zh/" target="_blank" rel="noopener">← 经济说明书</a>
+                <a href="https://invest.soulcreator.cn" target="_blank" rel="noopener">个人投资平台</a>
+                <a href="https://soulcreator.cn/zh/data/a-share-terminal/" target="_blank" rel="noopener">A 股短线终端</a>
+              </nav>
+            </em-stations>
+          </div>
           <div class="foot">
             <span>MacroPilot — 定投 · 体制 · 波动率 · 估值 · 情绪 · 漂移 · 财报，七引擎共享一个纸面执行器 · 回测 run #{run?.id ?? "—"}</span>
             <span>纸面数据，不构成投资建议 · <a href="https://github.com/mnigc/macro-bnbchain" class="dim" style="text-decoration:underline">GitHub</a></span>
@@ -291,5 +300,6 @@ const execLabel = !fresh.agent.at
 
       for (const t of document.querySelectorAll<HTMLTableElement>("table[data-paginate]")) setupPager(t);
     </script>
+    <script is:inline type="module" src="https://soulcreator.cn/embed/stations.js"></script>
   </body>
 </html>
