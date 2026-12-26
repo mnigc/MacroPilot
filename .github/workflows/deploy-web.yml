@@ -1,0 +1,49 @@
+name: deploy-web
+
+# 网页仪表盘静态部署：构建期读取 Postgres（与 sync-data 共用 secrets.DATABASE_URL），
+# 输出纯静态站点到 Cloudflare Workers 静态资产（Worker 名 macroinvest）。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+  workflow_run:
+    workflows: ["sync-data"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SITE_URL: https://macroinvest.soulcreator.cn
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: 安装依赖
+        run: npm ci
+      - name: 构建静态站点
+        run: npm run build
+      - name: 部署到 Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 5510caca1bff855b33d7d703198806a7
+          workingDirectory: web
+          command: deploy

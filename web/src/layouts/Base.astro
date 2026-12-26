@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import { getLatestRun, getFreshness, getTickerBoard } from "../lib/db";
 
-const { active = "", crumb = "", sub = "", title = "MacroPilot · 全球股票智能投顾" } = Astro.props;
+const { active = "", crumb = "", sub = "", title = "MacroInvest · 全球股票智能投顾" } = Astro.props;
 
 const run = await getLatestRun();
 const tickers: string[] = run?.tickers ?? [];
@@ -61,7 +61,7 @@ const execLabel = !fresh.agent.at
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content="MacroPilot — 宏观体制驱动的全球股票投资平台" />
+    <meta name="description" content="MacroInvest — 宏观体制驱动的个人投资平台" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
@@ -79,7 +79,7 @@ const execLabel = !fresh.agent.at
             <path d="M12.5 47.5 25 27 35 38.5 48 23" fill="none" stroke="#0A0C10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M55.4 14.2 54.3 28.3 41.7 17.7Z" fill="#0A0C10"/>
           </svg>
-          <span class="brand-txt">MacroPilot<small>全球股票 · 智能投顾</small></span>
+          <span class="brand-txt">MacroInvest<small>全球股票 · 智能投顾</small></span>
         </div>
 
         <nav class="nav-group">
@@ -134,17 +134,17 @@ const execLabel = !fresh.agent.at
         <main class="content">
           <slot />
           <div style="margin-top: 20px; --em-accent: #fcd535; --em-accent-soft: rgba(252, 213, 53, 0.12);">
-            <em-stations current="macropilot" lang="zh" mode="bar" theme="dark">
+            <em-stations current="macroinvest" lang="zh" mode="bar" theme="dark">
               <nav aria-label="专业站导航" style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#b4bdcb">
                 <a href="https://soulcreator.cn/zh/" target="_blank" rel="noopener">← 经济说明书</a>
-                <a href="https://invest.soulcreator.cn" target="_blank" rel="noopener">宏观经济研究</a>
+                <a href="https://macroedge.soulcreator.cn" target="_blank" rel="noopener">宏观经济研究</a>
                 <a href="https://soulcreator.cn/zh/data/a-share-terminal/" target="_blank" rel="noopener">A 股短线终端</a>
               </nav>
             </em-stations>
           </div>
           <div class="foot">
-            <span>MacroPilot — 定投 · 体制 · 波动率 · 估值 · 情绪 · 漂移 · 财报，七引擎共享一个纸面执行器 · 回测 run #{run?.id ?? "—"}</span>
-            <span>纸面数据，不构成投资建议 · <a href="https://github.com/mnigc/macro-bnbchain" class="dim" style="text-decoration:underline">GitHub</a></span>
+            <span>MacroInvest — 定投 · 体制 · 波动率 · 估值 · 情绪 · 漂移 · 财报，七引擎共享一个纸面执行器 · 回测 run #{run?.id ?? "—"}</span>
+            <span>纸面数据，不构成投资建议 · <a href="https://github.com/mnigc/macroinvest" class="dim" style="text-decoration:underline">GitHub</a></span>
           </div>
         </main>
       </div>

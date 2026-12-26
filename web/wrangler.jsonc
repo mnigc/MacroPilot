@@ -1,8 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "macropilot",
+  "name": "macroinvest",
+  "account_id": "5510caca1bff855b33d7d703198806a7",
   "compatibility_date": "2026-09-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "macroinvest.soulcreator.cn",
+      "custom_domain": true
+    }
+  ]
 }
